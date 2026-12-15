@@ -35,7 +35,7 @@ use super::price;
 ///
 /// **改 [`prior_scale`] 不升版**：它不参与 `cost` 的计算（只当拟合的先验与样本准入带的
 /// 基准）,存量行不变,下一次 refit 自动用新先验。
-pub const WEIGHT_VERSION: u32 = 9;
+pub const WEIGHT_VERSION: u32 = 10;
 
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub struct Tokens {
@@ -730,11 +730,13 @@ mod tests {
     }
 
     #[test]
-    fn gpt_6_2_prices_each_tier_from_launch() {
-        let at = 1_794_873_600; // 2026-11-17 00:00 UTC
-        for (model, base, long) in [
-            ("gpt-6.2-astra", 58.4, 96.8),
-            ("gpt-6.2-sol", 14.6, 24.2),
+    fn gpt_6_2_and_6_3_price_each_tier_from_launch() {
+        let november_17 = 1_794_873_600;
+        let december_11 = 1_796_947_200;
+        for (model, at, base, long) in [
+            ("gpt-6.2-astra", november_17, 58.4, 96.8),
+            ("gpt-6.2-sol", november_17, 14.6, 24.2),
+            ("gpt-6.3-astra", december_11, 58.4, 96.8),
         ] {
             assert_eq!(tag_long(Platform::Codex, model, 272_000, at), model);
             let tagged = tag_long(Platform::Codex, model, 272_001, at);
@@ -744,6 +746,22 @@ mod tests {
                 assert_eq!(row.effective_from, at, "{key}");
                 let (value, known) = million_each(Platform::Codex, key, at);
                 assert!(known && (value - expected).abs() < 1e-9, "{key}: {value}");
+            }
+        }
+    }
+
+    #[test]
+    fn gpt_5_6_sol_and_alias_keep_promo_rates_before_december_1() {
+        let from = 1_796_083_200; // 2026-12-01 00:00 UTC
+        for (model, before, after) in [
+            ("gpt-5.6-sol", 29.4, 41.75),
+            ("gpt-5.6", 29.4, 41.75),
+            ("gpt-5.6-sol#long", 48.8, 68.5),
+            ("gpt-5.6#long", 48.8, 68.5),
+        ] {
+            for (at, expected) in [(from - 1, before), (from, after)] {
+                let (value, known) = million_each(Platform::Codex, model, at);
+                assert!(known && (value - expected).abs() < 1e-9, "{model}, {at}: {value}");
             }
         }
     }

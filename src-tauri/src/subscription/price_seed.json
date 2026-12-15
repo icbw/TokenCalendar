@@ -363,6 +363,17 @@
     },
     {
       "platform": "codex",
+      "match_key": "gpt-5-6",
+      "effective_from": 1796083200,
+      "display_name": "GPT-5.6",
+      "usd_input": 5,
+      "usd_output": 30,
+      "usd_cache_read": 0.5,
+      "usd_cache_write": 6.25,
+      "source_note": "models.dev/openai · gpt-5.6 · 上游 last_updated 2026-07-09 · 超长上下文档(输入>272K)见 gpt-5-6#long · 别名跟随 GPT-5.6 Sol 的 Standard 价目"
+    },
+    {
+      "platform": "codex",
       "match_key": "gpt-5-6-luna",
       "effective_from": 1783555200,
       "display_name": "GPT-5.6 Luna",
@@ -397,6 +408,17 @@
     },
     {
       "platform": "codex",
+      "match_key": "gpt-5-6-sol",
+      "effective_from": 1796083200,
+      "display_name": "GPT-5.6 Sol",
+      "usd_input": 5,
+      "usd_output": 30,
+      "usd_cache_read": 0.5,
+      "usd_cache_write": 6.25,
+      "source_note": "models.dev/openai · gpt-5.6-sol · 上游 last_updated 2026-07-09 · 超长上下文档(输入>272K)见 gpt-5-6-sol#long · 官方促销至 2026-11-30，后续 Standard https://developers.openai.com/api/docs/pricing.md#standard-pricing-data"
+    },
+    {
+      "platform": "codex",
       "match_key": "gpt-5-6-sol#long",
       "effective_from": 1783555200,
       "display_name": "GPT-5.6 Sol (>272K)",
@@ -406,6 +428,18 @@
       "usd_cache_write": 10,
       "over_tokens": 272000,
       "source_note": "models.dev/openai · gpt-5.6-sol · 上游 last_updated 2026-07-09 · 超长上下文档:单次请求输入>272K 时整请求按此档计"
+    },
+    {
+      "platform": "codex",
+      "match_key": "gpt-5-6-sol#long",
+      "effective_from": 1796083200,
+      "display_name": "GPT-5.6 Sol (>272K)",
+      "usd_input": 10,
+      "usd_output": 45,
+      "usd_cache_read": 1,
+      "usd_cache_write": 12.5,
+      "over_tokens": 272000,
+      "source_note": "models.dev/openai · gpt-5.6-sol · 上游 last_updated 2026-07-09 · 超长上下文档:单次请求输入>272K 时整请求按此档计 · GPT-5.6 Sol 促销结束后的 Standard 长上下文档"
     },
     {
       "platform": "codex",
@@ -441,6 +475,18 @@
       "usd_cache_write": 10,
       "over_tokens": 272000,
       "source_note": "models.dev/openai · gpt-5.6 · 上游 last_updated 2026-07-09 · 超长上下文档:单次请求输入>272K 时整请求按此档计"
+    },
+    {
+      "platform": "codex",
+      "match_key": "gpt-5-6#long",
+      "effective_from": 1796083200,
+      "display_name": "GPT-5.6 (>272K)",
+      "usd_input": 10,
+      "usd_output": 45,
+      "usd_cache_read": 1,
+      "usd_cache_write": 12.5,
+      "over_tokens": 272000,
+      "source_note": "models.dev/openai · gpt-5.6 · 上游 last_updated 2026-07-09 · 超长上下文档:单次请求输入>272K 时整请求按此档计 · 别名跟随 GPT-5.6 Sol 的 Standard 长上下文档"
     },
     {
       "platform": "codex",
@@ -566,6 +612,29 @@
       "usd_cache_write": 5,
       "over_tokens": 272000,
       "source_note": "models.dev/openai · gpt-6.2-sol · 上游 last_updated 2026-11-17 · 超长上下文档:单次请求输入>272K 时整请求按此档计"
+    },
+    {
+      "platform": "codex",
+      "match_key": "gpt-6-3-astra",
+      "effective_from": 1796947200,
+      "display_name": "GPT-6.3 Astra",
+      "usd_input": 8,
+      "usd_output": 40,
+      "usd_cache_read": 0.4,
+      "usd_cache_write": 10,
+      "source_note": "models.dev/openai · gpt-6.3-astra · 上游 last_updated 2026-12-11 · 超长上下文档(输入>272K)见 gpt-6-3-astra#long"
+    },
+    {
+      "platform": "codex",
+      "match_key": "gpt-6-3-astra#long",
+      "effective_from": 1796947200,
+      "display_name": "GPT-6.3 Astra (>272K)",
+      "usd_input": 16,
+      "usd_output": 60,
+      "usd_cache_read": 0.8,
+      "usd_cache_write": 20,
+      "over_tokens": 272000,
+      "source_note": "models.dev/openai · gpt-6.3-astra · 上游 last_updated 2026-12-11 · 超长上下文档:单次请求输入>272K 时整请求按此档计"
     },
     {
       "platform": "codex",
