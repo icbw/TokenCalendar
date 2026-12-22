@@ -102,6 +102,7 @@ NSIS 出包会为更新包签名（`src-tauri/tauri.conf.json` 的 `plugins.upda
 
 ## 版本
 
+- **1.2.6** —— 修 Claude Opus 5.6 和 Sonnet 5.6 沿用旧价目导致的 API 等价价值偏高问题。
 - **1.2.5** —— 加入 GPT-6.3 Astra 的标准与长上下文价目，按生效日更新 GPT-5.6 Sol 促销结束后的价目。
 - **1.2.4** —— 同步 GPT-6.2 Astra / Sol 的标准与长上下文价目，修正 Claude Mythos 5.1 / 5.2 的历史计价。
 - **1.2.3** —— 设置页保留常用操作和摘要，外观、布局与数据维护改为二级配置。

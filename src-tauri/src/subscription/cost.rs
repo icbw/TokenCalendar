@@ -35,7 +35,7 @@ use super::price;
 ///
 /// **改 [`prior_scale`] 不升版**：它不参与 `cost` 的计算（只当拟合的先验与样本准入带的
 /// 基准）,存量行不变,下一次 refit 自动用新先验。
-pub const WEIGHT_VERSION: u32 = 10;
+pub const WEIGHT_VERSION: u32 = 11;
 
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 pub struct Tokens {
@@ -451,6 +451,23 @@ mod tests {
         assert!(known_o && known_s && known_f, "三个都在价目表里");
         assert!((opus / sonnet - 2.5).abs() < 1e-9, "Opus 每 token 是 Sonnet 的 2.5 倍");
         assert!((fable / sonnet - 5.0).abs() < 1e-9, "Fable 是 5 倍");
+    }
+
+    #[test]
+    fn claude_5_6_uses_dedicated_prices_at_launch() {
+        const FROM: i64 = 1_797_811_200; // 2026-12-21 00:00 UTC
+        let t = Tokens { input: 1_000_000, output: 1_000_000, cache_read: 1_000_000, cache_write: 1_000_000 };
+        for (model, key, rates, total) in [
+            ("claude-opus-5-6", "opus-5-6", [4.0, 20.0, 0.2, 5.0], 29.2),
+            ("claude-sonnet-5-6", "sonnet-5-6", [2.0, 10.0, 0.1, 2.5], 14.6),
+        ] {
+            let row = price::price_at(Platform::Claude, model, FROM).expect("上线时已有独立价目");
+            assert_eq!(row.match_key, key);
+            assert_eq!(row.effective_from, FROM);
+            assert_eq!([row.usd_input, row.usd_output, row.usd_cache_read, row.usd_cache_write], rates);
+            let (cost, known) = cost_of(Platform::Claude, model, &t, FROM);
+            assert!(known && (cost - total).abs() < 1e-12, "{model}: {cost}");
+        }
     }
 
     #[test]
